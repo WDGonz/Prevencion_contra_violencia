@@ -144,30 +144,17 @@ Confirma antes de hacer `push` que no se incluyan archivos sensibles ni borrador
 
 ### 3. Abrir la página publicada
 
-Como el punto de entrada está en `pages/`, la URL inicial es:
+La página de inicio del sitio está en `pages/Index.html`. El `index.html` de la raíz redirige allí para que GitHub Pages no muestre el `README` procesado por Jekyll al abrir la URL principal:
 
 ```
 https://wdgonz.github.io/Prevencion_contra_violencia/pages/Index.html
 ```
 
-> **Recomendado:** agrega en la raíz un `index.html` que redirija a `pages/Index.html`, para que la URL base del repositorio no devuelva error 404:
->
-> ```html
-> <!DOCTYPE html>
-> <html lang="es">
->   <head>
->     <meta charset="UTF-8">
->     <meta http-equiv="refresh" content="0; url=pages/Index.html">
->     <link rel="canonical" href="pages/Index.html">
->     <title>Prevención contra la violencia</title>
->   </head>
->   <body>
->     <p>Redirigiendo a <a href="pages/Index.html">la página de inicio</a>…</p>
->   </body>
-> </html>
-> ```
->
-> Con ese archivo, la URL `https://wdgonz.github.io/Prevencion_contra_violencia/` abre el sitio.
+La URL principal del repositorio abre el sitio y conserva las rutas relativas de sus hojas de estilo:
+
+```
+https://wdgonz.github.io/Prevencion_contra_violencia/
+```
 
 ### 4. Comprobar el despliegue
 
