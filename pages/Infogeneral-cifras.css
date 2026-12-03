@@ -1,0 +1,94 @@
+/* Sección de cifras en imagen (Info general) */
+.cifras-band {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 80px) 28px;
+    text-align: center;
+}
+
+.cifras-band h2 {
+    margin-bottom: 14px;
+    color: #173b50;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.cifras-band p {
+    max-width: 640px;
+    margin: 0 auto 26px;
+    color: #52646b;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.cifras-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid #4d9d7e;
+    border-radius: 999px;
+    color: #173b50;
+    background: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.cifras-button:hover,
+.cifras-button:focus-visible {
+    background: #eff7f1;
+    transform: translateY(-2px);
+}
+
+.cifras-dialog {
+    width: min(1140px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(8, 28, 40, 0.35);
+    overflow: auto;
+}
+
+.cifras-dialog::backdrop {
+    background: rgba(13, 39, 58, 0.6);
+}
+
+.cifras-dialog-inner {
+    padding: 20px;
+}
+
+.cifras-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-family: "Kanit", sans-serif;
+}
+
+.cifras-dialog-bar a {
+    color: #275b4d;
+    font-weight: 500;
+}
+
+.cifras-close {
+    padding: 8px 16px;
+    border: 1px solid #d5e0dc;
+    border-radius: 999px;
+    color: #173b50;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cifras-dialog img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
