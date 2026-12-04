@@ -41,7 +41,7 @@ Prevencion_contra_violencia/
 ├── .gitattributes                 # text=auto: normalización de finales de línea (LF)
 ├── .git/                          # historial de Git (no se publica)
 ├── multimedia/                    # logo e iconos compartidos por todas las páginas
-│   ├── _ea32f978-...jpeg          # logo del proyecto (48 px en cabecera y pie)
+│   ├── logo-prevencion.jpeg       # logo del proyecto (48 px en cabecera y pie)
 │   ├── icons8-facebook-nuevo.svg
 │   ├── icons8-instagram.svg
 │   ├── icons8-linkedin.svg        # no referenciado en las páginas actuales
@@ -211,7 +211,7 @@ Estos puntos se detectaron al analizar el sitio. Conviene resolverlos antes de a
 | 9 | Baja | `Index.html` usa `<img src="PERU-PROTESTAS1.jpg">` sin carpeta, mientras que el logo usa `../multimedia/`. Funciona porque las imágenes están en `pages/`, pero conviene mantener la misma convención. | `Index.html` |
 | 10 | Baja | El título de todas las páginas es "Prevención de Violencia" en `Index.html` y `Contacto.html`, y "· Prevención contra la violencia" en las demás. Unifica el formato para mejorar el SEO. | `<title>` de cada página |
 | 11 | Baja | Enlaces de redes y de "Escríbenos" usan `href` relativo. Revisa que todos apunten a páginas existentes. | Varias páginas |
-| 12 | Baja | No hay favicon. Agrega `<link rel="icon" href="../multimedia/_ea32f978-...jpeg">` en cada página. | `<head>` de cada página |
+| 12 | Baja | No hay favicon. Agrega `<link rel="icon" href="../multimedia/logo-prevencion.jpeg">` en cada página. | `<head>` de cada página |
 
 ## Accesibilidad y buenas prácticas
 
@@ -234,7 +234,7 @@ Para mantener estas prácticas, al añadir contenido:
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| El logo o los iconos no aparecen | Se movió `multimedia/` o no se respetó la ruta relativa | Verifica que `multimedia/` esté al mismo nivel que `pages/` |
+| El logo o los iconos no aparecen | Se movió `multimedia/`, no se respetó la ruta relativa o el archivo empieza con `_` y Jekyll lo omite | Verifica que `multimedia/` esté al mismo nivel que `pages/` y que el archivo se llame `logo-prevencion.jpeg` |
 | Las imágenes del carrusel no cargan | Nombre con mayúsculas o espacios distinto al del archivo | GitHub Pages distingue mayúsculas; compara el nombre exacto |
 | Mensaje "El formulario todavía no tiene un destino configurado" | Falta configurar `action` o `data-endpoint` | Ver [Configuración del formulario](#configuración-del-formulario-de-contacto) |
 | Mensaje "No pudimos enviar tu mensaje" | El servicio respondió con error o no hay conexión | Revisa la URL del endpoint y la consola de red (F12 → Network) |
