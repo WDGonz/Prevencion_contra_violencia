@@ -105,6 +105,59 @@ h6,
     letter-spacing: 0.04em;
 }
 
+/* El texto del hero se revela en orden para guiar la lectura del mensaje. */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-copy-reveal {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        to {
+            clip-path: inset(0);
+        }
+    }
+
+    .hero-content > *,
+    .page-hero-content > * {
+        animation: hero-copy-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-content > :nth-child(2),
+    .page-hero-content > :nth-child(2) {
+        animation-delay: 90ms;
+    }
+
+    .hero-content > :nth-child(3),
+    .page-hero-content > :nth-child(3) {
+        animation-delay: 180ms;
+    }
+
+    .hero-content > :nth-child(4) {
+        animation-delay: 270ms;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .hero-content > *,
+    .page-hero-content > * {
+        animation-duration: 420ms;
+    }
+
+    .hero-content > :nth-child(2),
+    .page-hero-content > :nth-child(2) {
+        animation-delay: 60ms;
+    }
+
+    .hero-content > :nth-child(3),
+    .page-hero-content > :nth-child(3) {
+        animation-delay: 120ms;
+    }
+
+    .hero-content > :nth-child(4) {
+        animation-delay: 180ms;
+    }
+}
+
 /* Llamado a la acción final (Sobre nosotros, Info general) */
 .cta-band {
     max-width: var(--container);
