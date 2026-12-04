@@ -151,46 +151,124 @@
 }
 
 .cifras-dialog {
-    width: min(1140px, calc(100% - 32px));
-    max-height: calc(100vh - 32px);
+    width: min(1080px, calc(100vw - 48px));
+    max-width: none;
+    max-height: min(94vh, 1100px);
+    max-height: min(94dvh, 1100px);
     padding: 0;
-    border: 0;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-white);
+    color: var(--color-ink);
     box-shadow: 0 30px 80px rgba(8, 28, 40, 0.35);
-    overflow: auto;
+    overflow: hidden;
 }
 
 .cifras-dialog::backdrop {
-    background: rgba(13, 39, 58, 0.6);
+    background: rgba(13, 39, 58, 0.68);
 }
 
 .cifras-dialog-inner {
-    padding: 20px;
+    display: flex;
+    max-height: inherit;
+    flex-direction: column;
 }
 
-.cifras-dialog-bar {
+.cifras-dialog-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-    font-family: var(--font-display);
+    gap: 24px;
+    padding: 22px clamp(20px, 3vw, 34px);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-white);
 }
 
-.cifras-dialog-bar a {
-    color: var(--color-brand-deep);
+.cifras-dialog-heading {
+    min-width: 0;
+}
+
+.cifras-dialog-heading h2 {
+    margin-bottom: 5px;
+    color: var(--color-ink);
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.18;
+    text-wrap: balance;
+}
+
+.cifras-dialog-heading p {
+    color: var(--color-text);
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.cifras-dialog-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.cifras-dialog-actions a,
+.cifras-close {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.98rem;
     font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.cifras-dialog-actions a {
+    color: var(--color-brand-deep);
+    background: var(--color-white);
+}
+
+.cifras-dialog-actions a:hover {
+    border-color: var(--color-brand);
+    background: var(--color-surface-tint);
 }
 
 .cifras-close {
-    padding: 8px 16px;
-    border: 1px solid #d5e0dc;
-    border-radius: var(--radius-pill);
-    color: var(--color-ink);
-    background: var(--color-white);
-    font: inherit;
+    border-color: var(--color-ink);
+    color: var(--color-white);
+    background: var(--color-ink);
     cursor: pointer;
+}
+
+.cifras-close:hover {
+    border-color: var(--color-ink-mid);
+    background: var(--color-ink-mid);
+}
+
+.cifras-dialog-actions a:focus-visible,
+.cifras-close:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.cifras-dialog-content {
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(16px, 2.8vw, 28px);
+    background: var(--color-surface-soft);
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.cifras-visual {
+    width: min(100%, 980px);
+    margin: 0 auto;
 }
 
 .cifras-dialog img {
@@ -198,4 +276,99 @@
     width: 100%;
     height: auto;
     border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.cifras-status {
+    display: flex;
+    width: min(100%, 980px);
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    background: var(--color-white);
+    text-align: center;
+}
+
+.cifras-status[hidden],
+.cifras-loading-mark[hidden] {
+    display: none;
+}
+
+.cifras-status[data-state="error"] {
+    color: var(--color-danger-dark);
+}
+
+.cifras-loading-mark {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-brand);
+    border-radius: 50%;
+    animation: cifras-spin 800ms linear infinite;
+}
+
+@keyframes cifras-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cifras-loading-mark {
+        animation: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .cifras-dialog {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .cifras-dialog-inner {
+        height: 100%;
+        max-height: 100%;
+    }
+
+    .cifras-dialog-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .cifras-dialog-actions {
+        width: 100%;
+    }
+
+    .cifras-dialog-actions a,
+    .cifras-close {
+        flex: 1 1 0;
+    }
+
+    .cifras-dialog-content {
+        flex: 1 1 auto;
+        padding: 16px;
+    }
+
+    .cifras-status {
+        min-height: 180px;
+    }
 }

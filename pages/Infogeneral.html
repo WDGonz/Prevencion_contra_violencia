@@ -247,14 +247,25 @@
         </div>
       </section>
 
-      <dialog id="cifras-dialog" class="cifras-dialog" aria-labelledby="cifras-dialog-titulo">
+      <dialog id="cifras-dialog" class="cifras-dialog" aria-labelledby="cifras-dialog-titulo" aria-describedby="cifras-dialog-desc">
         <div class="cifras-dialog-inner">
-          <div class="cifras-dialog-bar">
-            <a href="./violencia-cifras.svg" download id="cifras-descargar">Descargar imagen</a>
-            <button class="cifras-close" type="button" id="cifras-cerrar">Cerrar</button>
+          <header class="cifras-dialog-header">
+            <div class="cifras-dialog-heading">
+              <h2 id="cifras-dialog-titulo">Violencia en el mundo: cifras y consecuencias</h2>
+              <p id="cifras-dialog-desc">Ocho cifras clave y tres gráficos con sus fuentes y años.</p>
+            </div>
+            <div class="cifras-dialog-actions">
+              <a href="./violencia-cifras.svg" download id="cifras-descargar">Descargar SVG <span aria-hidden="true">↓</span></a>
+              <button class="cifras-close" type="button" id="cifras-cerrar" aria-label="Cerrar gráficos">Cerrar <span aria-hidden="true">×</span></button>
+            </div>
+          </header>
+          <div class="cifras-dialog-content">
+            <p class="cifras-status" id="cifras-status" role="status" aria-live="polite">
+              <span class="cifras-loading-mark" aria-hidden="true"></span>
+              <span class="cifras-status-message">Cargando infografía…</span>
+            </p>
+            <div class="cifras-visual" id="cifras-visual"></div>
           </div>
-          <h2 id="cifras-dialog-titulo" class="visually-hidden">Violencia en el mundo: cifras y consecuencias</h2>
-          <img id="cifras-img" alt="Panel con ocho cifras clave sobre la violencia y tres gráficos: homicidios por región en 2021, niños con violencia en el hogar en 2025 y consecuencias de la violencia de pareja en 2013." width="1100" height="1240">
         </div>
       </dialog>
 
@@ -386,12 +397,40 @@
         const dialog = document.getElementById("cifras-dialog");
         const openBtn = document.getElementById("cifras-abrir");
         const closeBtn = document.getElementById("cifras-cerrar");
-        const img = document.getElementById("cifras-img");
+        const visual = document.getElementById("cifras-visual");
+        const status = document.getElementById("cifras-status");
+        const message = status && status.querySelector(".cifras-status-message");
         const src = "./violencia-cifras.svg";
-        if (!dialog || !openBtn || !img) return;
+        let img = visual && visual.querySelector("img");
+        if (!dialog || !openBtn || !closeBtn || !visual || !status || !message) return;
+
+        const updateImageState = () => {
+          const loaded = img.naturalWidth > 0;
+          img.hidden = !loaded;
+          status.hidden = loaded;
+          dialog.setAttribute("aria-busy", String(!loaded && !img.complete));
+
+          if (!loaded && img.complete) {
+            status.dataset.state = "error";
+            status.querySelector(".cifras-loading-mark").hidden = true;
+            message.textContent = "No se pudo mostrar la infografía. Usa «Descargar SVG» para abrirla aparte.";
+          }
+        };
 
         openBtn.addEventListener("click", () => {
-          if (!img.getAttribute("src")) img.setAttribute("src", src);
+          if (!img) {
+            img = document.createElement("img");
+            img.alt = "Panel con ocho cifras clave sobre la violencia y tres gráficos: homicidios por región en 2021, niños con violencia en el hogar en 2025 y consecuencias de la violencia de pareja en 2013.";
+            img.width = 1100;
+            img.height = 1240;
+            img.hidden = true;
+            img.addEventListener("load", updateImageState);
+            img.addEventListener("error", updateImageState);
+            img.src = src;
+            visual.appendChild(img);
+          }
+          else if (img.complete) updateImageState();
+          dialog.setAttribute("aria-busy", String(!img.complete));
           dialog.showModal();
           closeBtn.focus();
         });
