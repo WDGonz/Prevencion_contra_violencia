@@ -14,8 +14,9 @@
 
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header>
+    <header>
     <nav class="site-navbar" aria-label="Navegación principal">
       <div class="site-navbar-container">
         <a class="site-brand" href="./Index.html">
@@ -35,6 +36,7 @@
             <li><a class="nav-link" href="./Conocenos.html">Conócenos</a></li>
             <li><a class="nav-link active" href="./Contacto.html" aria-current="page">Contacto</a></li>
           </ul>
+          <a class="header-cta" href="./Infogeneral.html#ayuda">Pedir ayuda</a>
         </div>
       </div>
     </nav>
@@ -42,7 +44,7 @@
 
 
 
-<main class="contact-page">
+<main class="contact-page" id="contenido" tabindex="-1">
     <section id="formulario" class="contact-section" aria-labelledby="contact-title">
       <div class="contact-intro">
         <p class="contact-eyebrow">Contacto</p>
@@ -139,7 +141,9 @@
         <button type="button" class="contact-submit success-close" id="success-close">Entendido</button>
       </div>
     </dialog>
+    <a class="quick-exit" href="https://www.google.com/" rel="noopener noreferrer" title="Salir del sitio de inmediato (también con Esc dos veces)">Salida rápida <span aria-hidden="true">✕</span></a>
     <script src="./navigation.js"></script>
+    <script src="./quick-exit.js"></script>
     <script src="./Contacto.js"></script>
 </body>
 </html>

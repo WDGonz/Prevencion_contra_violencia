@@ -76,7 +76,7 @@
 
 .footer-nav ul {
     display: grid;
-    gap: 10px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -88,6 +88,8 @@
 }
 
 .footer-nav a {
+    display: inline-block;
+    padding: 9px 0;
     color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
     transition: color 160ms ease;
@@ -203,6 +205,8 @@
     .footer-bottom {
         flex-direction: column;
         gap: 8px;
+        /* espacio para que el botón fijo de salida rápida no tape el texto final */
+        padding-bottom: 56px;
     }
 }
 

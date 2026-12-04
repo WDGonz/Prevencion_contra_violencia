@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./site-footer.css">
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header>
       <nav class="site-navbar" aria-label="Navegación principal">
@@ -36,12 +37,13 @@
               <li><a class="nav-link active" href="./Conocenos.html" aria-current="page">Conócenos</a></li>
               <li><a class="nav-link" href="./Contacto.html">Contacto</a></li>
             </ul>
+            <a class="header-cta" href="./Infogeneral.html#ayuda">Pedir ayuda</a>
           </div>
         </div>
       </nav>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
 
       <!-- Encabezado de página -->
       <section class="page-hero" aria-labelledby="conocenos-titulo">
@@ -237,6 +239,8 @@
         <p>Este sitio ofrece información general. Ante una emergencia, contacta a los servicios locales.</p>
       </div>
     </footer>
+    <a class="quick-exit" href="https://www.google.com/" rel="noopener noreferrer" title="Salir del sitio de inmediato (también con Esc dos veces)">Salida rápida <span aria-hidden="true">✕</span></a>
     <script src="./navigation.js"></script>
+    <script src="./quick-exit.js"></script>
   </body>
 </html>

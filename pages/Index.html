@@ -15,6 +15,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <!-- Header -->
     <header>
         <nav class="site-navbar" aria-label="Navegación principal">
@@ -46,6 +48,7 @@
                   <a class="nav-link" href="./Contacto.html">Contacto</a>
                 </li>
               </ul>
+              <a class="header-cta" href="./Infogeneral.html#ayuda">Pedir ayuda</a>
             </div>
           </div>
         </nav>
@@ -53,7 +56,7 @@
 
     <!-- Sección Principal del Body - Home -->
 
-<main id="home">
+<main id="contenido" tabindex="-1">
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-content">
@@ -95,7 +98,7 @@
 
           <!-- Carrousel -->
 
-          <div id="carouselExampleFade" class="carousel slide carousel-fade campaign-carousel" aria-label="Imágenes sobre participación y convivencia">
+          <div id="carrusel-campana" class="carousel slide carousel-fade campaign-carousel" role="region" aria-roledescription="carrusel" aria-label="Imágenes sobre participación y convivencia">
             <div class="carousel-inner">
               <div class="carousel-item active">
                 <img src="PERU-PROTESTAS1.jpg" class="d-block w-100" alt="Manifestantes recorren una calle mientras se observa humo.">
@@ -119,13 +122,13 @@
                 </div>
               </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+            <button class="carousel-control-prev" type="button" data-bs-target="#carrusel-campana" data-bs-slide="prev">
               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
+              <span class="visually-hidden">Imagen anterior</span>
             </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+            <button class="carousel-control-next" type="button" data-bs-target="#carrusel-campana" data-bs-slide="next">
               <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
+              <span class="visually-hidden">Imagen siguiente</span>
             </button>
           </div>
 
@@ -184,6 +187,8 @@
         <p>Este sitio ofrece información general. Ante una emergencia, contacta a los servicios locales.</p>
       </div>
     </footer>
+    <a class="quick-exit" href="https://www.google.com/" rel="noopener noreferrer" title="Salir del sitio de inmediato (también con Esc dos veces)">Salida rápida <span aria-hidden="true">✕</span></a>
     <script src="./navigation.js"></script>
+    <script src="./quick-exit.js"></script>
 </body>
 </html>
