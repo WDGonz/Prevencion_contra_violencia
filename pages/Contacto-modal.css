@@ -21,11 +21,10 @@
     max-width: none;
     padding: 0;
     border: 0;
-    border-radius: 24px;
-    background: #fff;
-    color: #173b50;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-ink);
     box-shadow: 0 30px 80px rgba(8, 28, 40, 0.35);
-    font-family: "Kanit", sans-serif;
     text-align: center;
 }
 
@@ -49,8 +48,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    color: #173b50;
-    background: #b6e3a8;
+    color: var(--color-ink);
+    background: var(--color-mint);
     font-size: 2rem;
     font-weight: 600;
 }
@@ -64,7 +63,7 @@
 
 .success-dialog p {
     margin-bottom: 26px;
-    color: #52646b;
+    color: var(--color-text);
     line-height: 1.65;
 }
 

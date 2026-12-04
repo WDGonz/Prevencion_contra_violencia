@@ -1,8 +1,7 @@
 .site-footer {
     padding: 60px 24px 20px;
-    color: #fff;
-    background: linear-gradient(125deg, #173b50, #1d5260);
-    font-family: "Kanit", sans-serif;
+    color: var(--color-white);
+    background: linear-gradient(125deg, var(--color-ink), var(--color-ink-mid));
     text-align: left;
 }
 
@@ -24,13 +23,13 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 14px;
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
 }
 
 .footer-brand-name:hover,
 .footer-brand-name:focus-visible {
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
 }
 
@@ -45,7 +44,7 @@
 
 .footer-brand-copy {
     display: block;
-    color: #fff;
+    color: var(--color-white);
     font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.2;
@@ -53,7 +52,7 @@
 
 .footer-brand-copy span {
     display: block;
-    color: #b6e3a8;
+    color: var(--color-mint);
     font-size: 1rem;
     font-weight: 300;
 }
@@ -69,7 +68,7 @@
 .footer-nav h2,
 .footer-community h2 {
     margin: 4px 0 16px;
-    color: #fff;
+    color: var(--color-white);
     font-size: 1.05rem;
     font-weight: 500;
 }
@@ -97,7 +96,7 @@
 
 .footer-nav a:hover,
 .footer-nav a:focus-visible {
-    color: #b6e3a8;
+    color: var(--color-mint);
     text-decoration: none;
 }
 
@@ -106,14 +105,14 @@
     align-items: center;
     gap: 10px;
     margin-top: 18px;
-    color: #b6e3a8;
+    color: var(--color-mint);
     font-weight: 500;
     text-decoration: none;
 }
 
 .footer-contact-link:hover,
 .footer-contact-link:focus-visible {
-    color: #fff;
+    color: var(--color-white);
     text-decoration: underline;
 }
 
@@ -123,7 +122,7 @@
 
 .footer-socials h2 {
     margin: 0 0 12px;
-    color: #fff;
+    color: var(--color-white);
     font-size: 0.95rem;
     font-weight: 500;
 }
@@ -152,7 +151,7 @@
 }
 
 .footer-tiktok {
-    color: #fff;
+    color: var(--color-white);
     font-family: Arial, sans-serif;
     font-size: 27px;
     font-weight: 700;
@@ -160,7 +159,7 @@
 }
 
 .footer-youtube {
-    border-radius: 13px;
+    border-radius: var(--radius-sm);
     background: #e85d5d;
 }
 
@@ -170,7 +169,7 @@
     margin-left: 3px;
     border-top: 7px solid transparent;
     border-bottom: 7px solid transparent;
-    border-left: 11px solid #fff;
+    border-left: 11px solid var(--color-white);
 }
 
 .footer-bottom {

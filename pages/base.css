@@ -37,7 +37,17 @@ h6,
 .cta-button,
 .support-link,
 .info-card-number,
-.faq-list summary {
+.faq-list summary,
+.footer-brand-copy,
+.footer-contact-link,
+.contact-eyebrow,
+.signal-list strong,
+.violence-types strong,
+.figure-value,
+.step-number,
+.timeline-year,
+.org-facts dt,
+.org-facts dd {
     font-family: var(--font-display);
 }
 
