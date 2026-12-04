@@ -183,3 +183,8 @@
         padding-right: 20px;
     }
 }
+
+.value-icon .icon {
+    width: 24px;
+    height: 24px;
+}

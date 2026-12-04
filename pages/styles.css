@@ -117,7 +117,7 @@
 
 .info-card.left {
     background-image:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.84)),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.92)),
         url("./Violencia%20en%20el%20trabajo-min.jpg");
     background-position: center, right center;
     background-size: cover;
@@ -125,7 +125,7 @@
 
 .info-card.right {
     background-image:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.84)),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.92)),
         url("./istockphoto-1349240822-612x612.jpg");
     background-position: center, center;
     background-size: cover;
@@ -135,19 +135,8 @@
     border-top-color: #79a96d;
 }
 
-.info-card-number {
-    position: absolute;
-    top: 20px;
-    right: 26px;
-    color: #e7f1eb;
-    font-size: 2.4rem;
-    font-weight: 600;
-    line-height: 1;
-}
-
 .info-card h3 {
     position: relative;
-    max-width: 80%;
     margin-bottom: 18px;
     color: var(--color-ink);
     font-size: clamp(1.35rem, 2.4vw, 1.75rem);
@@ -195,7 +184,9 @@
     font-weight: 600;
 }
 
+/* Carrusel de imágenes (scroll-snap; ui.js añade botones y puntos) */
 .campaign-carousel {
+    position: relative;
     min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-md);
@@ -203,37 +194,124 @@
     box-shadow: var(--shadow-lg);
 }
 
-.campaign-carousel .carousel-item img {
+.carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-slide {
+    position: relative;
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.carousel-slide img {
+    display: block;
     width: 100%;
-    height: 100%;
-    min-height: 390px;
-    max-height: 430px;
+    height: clamp(340px, 42vw, 430px);
     object-fit: cover;
 }
 
-.campaign-carousel .carousel-caption {
+.carousel-slide figcaption {
+    position: absolute;
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 72px 28px 24px;
-    text-align: left;
+    padding: 72px 28px 64px;
+    color: var(--color-white);
     background: linear-gradient(transparent, rgba(8, 28, 40, 0.92));
 }
 
-.campaign-carousel .carousel-caption h5 {
+.carousel-slide h3 {
     margin-bottom: 8px;
     font-size: 1.3rem;
     font-weight: 500;
 }
 
-.campaign-carousel .carousel-caption p {
+.carousel-slide p {
     max-width: 440px;
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
-.support-card {
+.carousel-controls {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.carousel-controls[hidden] {
+    display: none;
+}
+
+.carousel-controls > * {
+    pointer-events: auto;
+}
+
+.carousel-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    color: var(--color-white);
+    background: rgba(13, 39, 58, 0.55);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.carousel-btn:hover {
+    background: rgba(13, 39, 58, 0.85);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.carousel-dot {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.carousel-dot::before {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-white);
+    border-radius: 50%;
+    content: "";
+    transition: background-color 160ms ease;
+}
+
+.carousel-dot[aria-current="true"]::before {
+    background: var(--color-white);
+}
+
+.".support-card {"
     padding: clamp(24px, 3vw, 36px);
     border-radius: var(--radius-md);
     color: var(--color-white);
@@ -316,12 +394,8 @@
         padding: 25px 22px;
     }
 
-    .campaign-carousel .carousel-item img {
-        min-height: 330px;
-    }
-
-    .campaign-carousel .carousel-caption {
-        padding: 54px 20px 20px;
+    .carousel-slide figcaption {
+        padding: 54px 20px 64px;
     }
 
     .hero {

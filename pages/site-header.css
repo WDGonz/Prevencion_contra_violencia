@@ -332,3 +332,22 @@ header :focus-visible,
         min-height: 44px;
     }
 }
+
+/* Menú móvil: entrada suave al abrirse */
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 991.98px) {
+    .site-menu.is-open {
+        animation: menu-in 220ms ease-out;
+    }
+}
