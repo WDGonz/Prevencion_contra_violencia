@@ -66,11 +66,10 @@ Prevencion_contra_violencia/
     ├── navigation.js              # botón de menú móvil
     ├── Contacto.js                # envío del formulario
     ├── violencia-cifras.svg       # panel de cifras (Infogeneral)
-    ├── PERU-PROTESTAS1.jpg        # imágenes del carrusel de Index.html
-    ├── protesta-21-1280x720.jpg
-    ├── indonesia-3.jpg
+    ├── escuchar.jpg               # fotos del carrusel de Index.html (Pexels, ver créditos en la página)
+    ├── comunidad.jpg
+    ├── espacios-seguros.jpg
     ├── Violencia en el trabajo-min.jpg
-    ├── istockphoto-1349240822-612x612.jpg
     ├── images.jpeg
     └── ...
 ```
