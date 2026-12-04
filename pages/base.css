@@ -1,0 +1,155 @@
+/*
+ * Base compartida por todas las páginas: reset, tipografía y los
+ * componentes que antes estaban repetidos en cada hoja (encabezado de
+ * página, etiquetas de sección y llamado a la acción final).
+ * Requiere tokens.css.
+ */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+main {
+    color: var(--color-text);
+    background: var(--color-white);
+}
+
+/* Títulos y elementos de interfaz usan la tipografía de display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hero-eyebrow,
+.hero-cta,
+.section-eyebrow,
+.page-eyebrow,
+.cta-button,
+.support-link,
+.info-card-number,
+.faq-list summary {
+    font-family: var(--font-display);
+}
+
+/* Etiqueta pequeña sobre los títulos de sección */
+.section-eyebrow {
+    margin-bottom: 12px;
+    color: var(--color-brand-dark);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+/* Encabezado de página (Sobre nosotros, Info general, Conócenos) */
+.page-hero {
+    padding: clamp(64px, 8vw, 104px) 28px clamp(48px, 6vw, 80px);
+    background:
+        linear-gradient(90deg, rgba(13, 39, 58, 0.94) 0%, rgba(13, 39, 58, 0.82) 60%, rgba(13, 39, 58, 0.7) 100%),
+        url("../multimedia/01_Unite%20Campaign%20HeroBanner-02.png");
+    background-position: center;
+    background-size: cover;
+    color: var(--color-white);
+}
+
+.page-hero-content {
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.page-hero h1 {
+    max-width: 820px;
+    margin-bottom: 20px;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.page-hero p:not(.page-eyebrow) {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    line-height: 1.65;
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius-pill);
+    color: var(--color-mint-soft);
+    background: rgba(15, 44, 58, 0.35);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* Llamado a la acción final (Sobre nosotros, Info general) */
+.cta-band {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: clamp(56px, 7vw, 88px) 28px;
+    text-align: center;
+}
+
+.cta-band h2 {
+    max-width: 760px;
+    margin: 0 auto 16px;
+    color: var(--color-ink);
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.cta-band p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    border: 1px solid var(--color-mint);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    background: var(--color-mint);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+    color: var(--color-ink);
+    background: var(--color-mint-hover);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+    .page-hero {
+        padding: 64px 22px 52px;
+    }
+
+    .cta-band {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
