@@ -42,8 +42,13 @@ Prevencion_contra_violencia/
 ├── .git/                          # historial de Git (no se publica)
 ├── multimedia/                    # logo e iconos compartidos por todas las páginas
 │   ├── logo-prevencion.jpeg       # logo del proyecto (48 px en cabecera y pie)
-│   ├── hero-home.mp4              # vídeo del hero de la página de inicio
-│   ├── hero-pagina.mp4            # vídeo de los heroes de las páginas interiores
+│   ├── hero-home.mp4              # vídeo del hero de Index.html
+│   ├── hero-sobre.mp4             # vídeo del hero de Sobrenosotros.html
+│   ├── her-info.mp4               # vídeo del hero de Infogeneral.html
+│   ├── hero-cono.mp4              # vídeo del hero de Conocenos.html
+│   ├── hero-contac.mp4            # vídeo del hero de Contacto.html
+│   ├── hero-pagina.mp4            # sin usar (antes era el hero común de las páginas interiores)
+│   ├── hero2.mp4                  # primera diapositiva del carrusel de Index.html
 │   ├── icons8-facebook-nuevo.svg
 │   ├── icons8-instagram.svg
 │   ├── icons8-linkedin.svg        # no referenciado en las páginas actuales
