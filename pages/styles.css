@@ -1,18 +1,27 @@
 /* Hero de inicio */
 .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     min-height: min(680px, calc(100vh - 72px));
     align-items: center;
     padding: clamp(72px, 9vw, 128px) max(7vw, 24px);
-    background-image:
-        linear-gradient(90deg, rgba(13, 39, 58, 0.88) 0%, rgba(13, 39, 58, 0.68) 43%, rgba(13, 39, 58, 0.08) 100%),
-        url("../multimedia/01_Unite%20Campaign%20HeroBanner-02.png");
-    background-position: center;
-    background-size: cover;
+    background-color: #0d273a;
     color: var(--color-white);
 }
 
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13, 39, 58, 0.88) 0%, rgba(13, 39, 58, 0.68) 43%, rgba(13, 39, 58, 0.08) 100%);
+    content: "";
+}
+
 .hero-content {
+    position: relative;
+    z-index: 1;
     width: min(100%, 720px);
 }
 
@@ -414,9 +423,9 @@
     .hero {
         min-height: 560px;
         padding: 72px 24px;
-        background-position: 57% center;
-        background-image:
-            linear-gradient(90deg, rgba(13, 39, 58, 0.88), rgba(13, 39, 58, 0.48)),
-            url("../multimedia/01_Unite%20Campaign%20HeroBanner-02.png");
+    }
+
+    .hero::before {
+        background: linear-gradient(90deg, rgba(13, 39, 58, 0.88), rgba(13, 39, 58, 0.48));
     }
 }

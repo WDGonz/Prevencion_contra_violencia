@@ -42,6 +42,8 @@ Prevencion_contra_violencia/
 ├── .git/                          # historial de Git (no se publica)
 ├── multimedia/                    # logo e iconos compartidos por todas las páginas
 │   ├── logo-prevencion.jpeg       # logo del proyecto (48 px en cabecera y pie)
+│   ├── hero-home.mp4              # vídeo del hero de la página de inicio
+│   ├── hero-pagina.mp4            # vídeo de los heroes de las páginas interiores
 │   ├── icons8-facebook-nuevo.svg
 │   ├── icons8-instagram.svg
 │   ├── icons8-linkedin.svg        # no referenciado en las páginas actuales
@@ -159,6 +161,7 @@ https://wdgonz.github.io/Prevencion_contra_violencia/
 
 - Revisa que las cinco páginas carguen y que el menú funcione en móvil.
 - Confirma que el logo aparece (ruta `../multimedia/`).
+- Comprueba que los vídeos de los heroes se reproducen sin sonido en escritorio y móvil; si no están disponibles, deben mostrarse los pósteres.
 - Abre la ventana de cifras en `Infogeneral.html` y prueba la descarga del SVG.
 - Verifica que las imágenes del carrusel se vean en `Index.html`.
 - Revisa la consola del navegador (F12) para detectar errores 404.
